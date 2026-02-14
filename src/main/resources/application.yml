@@ -1,0 +1,11 @@
+spring:
+  kafka:
+    bootstrap-servers: host.docker.internal:9092
+
+schema:
+  registry:
+    url: http://host.docker.internal:8081
+
+elasticsearch:
+  host: host.docker.internal
+  port: 9200

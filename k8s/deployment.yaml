@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kafka-elasticsearch-stream
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kafka-elasticsearch-stream
+  template:
+    metadata:
+      labels:
+        app: kafka-elasticsearch-stream
+    spec:
+      containers:
+        - name: stream-app
+          image: nkchauhan003/kafka-elasticsearch-stream:1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: host.docker.internal:9092
+            - name: SCHEMA_REGISTRY_URL
+              value: http://host.docker.internal:8081
+            - name: ELASTICSEARCH_HOST
+              value: host.docker.internal
+            - name: ELASTICSEARCH_PORT
+              value: "9200"
